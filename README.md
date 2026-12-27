@@ -97,11 +97,10 @@ only an alternative: `rm -f /data/continue.sh && sudo reboot` returns to comma s
 ### Why host your own installer
 
 comma's installer service only supports two path segments: `installer.comma.ai/<org>/<branch>`.
-It always clones `https://github.com/<org>/openpilot.git`, so it can only install branches from a
-repository named `openpilot`. A three-segment URL such as
-`installer.comma.ai/YOUR_GITHUB_ORG/YOUR_REPO/OP-AGNOS-rollback-c3-10.1` still returns HTTP 200,
-but the installer it serves clones `https://github.com/YOUR_GITHUB_ORG/openpilot.git` at the branch
-`YOUR_REPO/OP-AGNOS-rollback-c3-10.1`, and that clone fails.
+`installer.comma.ai` always clones from `<owner>/openpilot` and does not support custom repository
+names. If you include a repo name in the URL (like `installer.comma.ai/<owner>/<repo>/<branch>`), the
+site still serves an installer, but it treats `<repo>/<branch>` as a branch name inside
+`<owner>/openpilot` and the install fails.
 
 **Primary option: self-hosted or locally hosted custom installer.** The `site/` template and
 `patch_installer.py` on the `OP-AGNOS-rollback` branch serve installer binaries whose clone URL and
