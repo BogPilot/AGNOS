@@ -8,12 +8,12 @@ Branch: `OP-AGNOS-rollback`.
 
 ## Why host your own installer
 
-comma's installer service only supports two path segments: `installer.comma.ai/<org>/<branch>`. It
-always clones `https://github.com/<org>/openpilot.git`, so it cannot target a repository with any other
-name, and it cannot serve several forks kept in different repositories under one GitHub org. A
-three-segment URL such as `installer.comma.ai/<org>/<repo>/<branch>` still returns HTTP 200, but the
-installer it serves clones `https://github.com/<org>/openpilot.git` at the branch `<repo>/<branch>`,
-and that clone fails.
+comma's installer service only supports two path segments: `installer.comma.ai/<org>/<branch>`, and it
+cannot serve several forks kept in different repositories under one GitHub org.
+`installer.comma.ai` always clones from `<owner>/openpilot` and does not support custom repository
+names. If you include a repo name in the URL (like `installer.comma.ai/<owner>/<repo>/<branch>`), the
+site still serves an installer, but it treats `<repo>/<branch>` as a branch name inside
+`<owner>/openpilot` and the install fails.
 
 Self-hosting, or locally hosting, the installer in this branch (`site/` plus `patch_installer.py`)
 solves that. Each installer binary carries the clone URL and branch you choose, so one site can serve
